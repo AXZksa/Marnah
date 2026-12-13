@@ -1,0 +1,14 @@
+{
+  "name": "marnah-cinema",
+  "version": "4.5.0",
+  "private": true,
+  "description": "Marnah Cinema — Arabic-first movie and series streaming with a clean poster quick-view, local accounts, account inbox, Arabic subtitle support, free public-domain library, cinematic full-screen watch room, 8 embedded TMDB-ID streaming servers, and a best-effort Arabic stream server under the player.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check assets/app.js && node --check data/open-cinema.js && node --check scripts/broadcast.js",
+    "broadcast": "node scripts/broadcast.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

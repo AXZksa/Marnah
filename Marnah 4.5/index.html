@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<title>مرناه — أفلام ومسلسلات</title>
+<meta name="description" content="مرناه: اكتشف كل الأفلام والمسلسلات، الأكثر رواجاً والأعلى تقييماً، مع سيرفرات المكتبة والمصادر المرخّصة والترجمة العربية.">
+<meta property="og:title" content="مرناه — عالم الأفلام والمسلسلات">
+<meta property="og:description" content="اكتشف كل الأفلام والمسلسلات، مع سيرفرات المكتبة والمصادر المرخّصة والترجمة العربية.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo.jpg">
+<link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+<link rel="apple-touch-icon" href="assets/logo.jpg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://image.tmdb.org">
+<link rel="preconnect" href="https://api.themoviedb.org">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4.5.0">
+</head>
+<body>
+
+<!-- ===== icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 5.9a5.1 5.1 0 0 0-7.2 0L12 7.5l-1.6-1.6a5.1 5.1 0 0 0-7.2 7.2L12 21l8.8-7.9a5.1 5.1 0 0 0 0-7.2z"/></symbol>
+    <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M20.8 5.9a5.1 5.1 0 0 0-7.2 0L12 7.5l-1.6-1.6a5.1 5.1 0 0 0-7.2 7.2L12 21l8.8-7.9a5.1 5.1 0 0 0 0-7.2z" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21.7 3.4 2.9 10.7c-1 .4-1 1.8 0 2.1l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.5-2.6 4.6 3.4c.7.5 1.7.1 1.9-.8l3-14.6c.2-1-.8-1.8-1.6-1.4zM8.4 14.1l9.1-5.6-7.4 6.9-.3 3-1.4-4.3z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-torii" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c6 1.2 12 1.2 18 0M4.8 9h14.4M7 9v11M17 9v11M5 4l1 5M19 4l-1 5M12 9v5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9zM5 2l.7 1.8L7.5 4.5 5.7 5.2 5 7l-.7-1.8L2.5 4.5l1.8-.7z"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.2" cy="8.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M7.5 3.5v17M16.5 3.5v17M3 8.5h4.5M3 12h18M3 15.5h4.5M16.5 8.5H21M16.5 15.5H21"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="6.5" width="18" height="13" rx="3"/><path d="M8 2.5l4 4 4-4M8 22h8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.6 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.6-3.6-9S9.6 5.5 12 3z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.5H3v7h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.5H3v7h3.5L11 19z"/><path d="m16 9 5 5M21 9l-5 5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="11.5" y="11.5" width="7" height="5.5" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 10.2a2.6 2.6 0 1 0 0 3.6M17 10.2a2.6 2.6 0 1 0 0 3.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></symbol>
+    <symbol id="i-skip-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 3v5h5"/><path d="M10 9v6M10 12l3-3v6" stroke-width="1.6"/></symbol>
+    <symbol id="i-skip-f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M21 3v5h-5"/><path d="M14 9v6M14 12l-3-3v6" stroke-width="1.6"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.1M7 16.5h.1M11 7.5h6M11 16.5h6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5M12 17.2v.1"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18M8.5 8.6A11 11 0 0 1 21 9.5M5 12.5a11 11 0 0 1 1.8-.9M8.5 16a6 6 0 0 1 7 0M12 20h.1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6z"/><path d="m8.6 12 2.3 2.3 4.5-4.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14l9-7z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.5 7.5 7.5 5.7 7.5-5.7"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 3s.5 3.8-2 6.2C8 11.7 6 13.6 6 16.4A6 6 0 0 0 18 17c0-4.7-3.5-7.8-5.5-14z"/><path d="M12 14c-1.5 1.2-2.2 2.4-2.2 3.5a2.2 2.2 0 0 0 4.4 0c0-1.2-.8-2.5-2.2-3.5z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.2a4.4 4.4 0 0 0 8 0M9 9.5h.1M15 9.5h.1"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 20V10a7 7 0 0 1 14 0v10l-2.3-1.8L14.4 20l-2.3-1.8L9.8 20l-2.5-1.8z"/><path d="M9.5 10h.1M14.5 10h.1"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5c3-2 6-1.5 6-1.5s.5 3-1.5 6l-4.7 4.7-4-4z"/><path d="m9.3 9.7-3.4.4-2 2 4.2 1M14.3 14.7l-.4 3.4-2 2-1-4.2M7.5 16.5l-2 2"/><circle cx="15.5" cy="8.5" r="1.4"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.3-3.1 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3C21 6.9 17 3 12 3z"/><path d="M7.5 10h.1M10 7h.1M15 7.5h.1M6.5 14h.1"/></symbol>
+  </defs>
+</svg>
+
+<div class="hover-tip" id="hoverTip"></div>
+
+<!-- ===== poster quick-view popup ===== -->
+<div class="poster-pop" id="posterPop" hidden aria-hidden="true">
+  <div class="pop-media">
+    <div class="pop-art" id="popArt"></div>
+    <div class="pop-badges" id="popBadges"></div>
+    <span class="pop-preview-tag" id="popPreviewTag">معاينة</span>
+    <div class="pop-media-copy">
+      <h3 class="pop-title" id="popTitle"></h3>
+      <div class="pop-meta" id="popMeta"></div>
+    </div>
+    <div class="pop-trailer" id="popTrailerSlot"></div>
+  </div>
+  <div class="pop-body">
+    <p class="pop-overview" id="popOverview"></p>
+    <div class="pop-chips" id="popChips"></div>
+    <div class="pop-actions">
+      <button class="btn btn-primary btn-sm" id="popWatch"><svg><use href="#i-play"/></svg><span>شاهد الآن</span></button>
+      <button class="btn btn-sm" id="popTrailer"><svg><use href="#i-film"/></svg><span>الإعلان</span></button>
+      <button class="btn btn-sm btn-icon" id="popSave" aria-label="أضف لقائمتي"><svg><use href="#i-plus"/></svg></button>
+      <button class="btn btn-sm btn-icon" id="popInfo" aria-label="التفاصيل"><svg><use href="#i-info"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== header ===== -->
+<header class="header" id="header">
+  <a class="logo" href="#home" data-act="home" aria-label="مرناه">
+    <span class="logo-mark"><img src="assets/logo.jpg" alt="" class="logo-img"></span>
+    <span class="logo-copy"><b>MARNAH</b><small data-i18n="brandSub">عالمك السينمائي</small></span>
+  </a>
+  <nav class="nav-main" aria-label="التنقل الرئيسي">
+    <span class="nav-glow" id="navGlow" aria-hidden="true"></span>
+    <button class="active" data-scroll="home" data-i18n="navHome">الرئيسية</button>
+    <button data-browse="movie" data-i18n="navMovies">أفلام</button>
+    <button data-browse="tv" data-i18n="navShows">مسلسلات</button>
+    <button data-act="anime" data-i18n="navAnime"><svg><use href="#i-torii"/></svg>الأنمي</button>
+    <button data-act="explore" data-i18n="navExplore"><svg><use href="#i-compass"/></svg>استكشف</button>
+    <button data-act="library" data-i18n="navList">قائمتي</button>
+  </nav>
+  <div class="header-actions">
+    <button class="search-trigger" id="searchTrigger" aria-label="بحث">
+      <svg><use href="#i-search"/></svg>
+      <span data-i18n="searchPlaceholderShort">ابحث عن فيلم أو مسلسل…</span>
+      <span class="kbd">Ctrl K</span>
+    </button>
+    <button class="icon-btn" id="surpriseBtn" title="فاجئني" aria-label="فاجئني"><svg><use href="#i-dice"/></svg></button>
+    <button class="icon-btn mail-btn" id="mailBtn" title="رسائلي" aria-label="رسائلي" hidden><svg><use href="#i-mail"/></svg><span class="mail-dot" id="mailDot"></span></button>
+    <button class="icon-btn hide-mobile" id="langBtn" title="English" aria-label="تغيير اللغة" style="font-family:var(--font-num);font-size:11px;font-weight:600">EN</button>
+    <button class="avatar" id="profileBtn" aria-label="حسابك">؟</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== hero ===== -->
+  <section class="hero" id="home" aria-label="اختيار مرناه">
+    <div class="hero-bg" id="heroBgA"></div>
+    <div class="hero-bg" id="heroBgB"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content" id="heroContent">
+      <div class="hero-kicker"><span class="pulse"></span><span id="heroKicker">اختيار مرناه لهذا اليوم</span></div>
+      <h1 id="heroTitle"><span class="grad">ليلة تستحق الحكاية</span></h1>
+      <div class="hero-meta" id="heroMeta"></div>
+      <p class="hero-overview" id="heroOverview">اكتشف عوالم جديدة وحكايات تبقى معك. وجهتك لكل ما يستحق المشاهدة — بتريلرات فورية، مصادر مشاهدة متعددة، ومكتبة أفلام تعمل داخل المشغل.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroPlay"><svg><use href="#i-play"/></svg><span data-i18n="watchNow">شاهد الآن</span></button>
+        <button class="btn" id="heroTrailer"><svg><use href="#i-film"/></svg><span data-i18n="trailer">الإعلان</span></button>
+        <button class="btn" id="heroExplore"><svg><use href="#i-compass"/></svg><span>استكشف الكل</span></button>
+        <button class="btn btn-icon" id="heroSave" aria-label="أضف إلى قائمتي" title="أضف إلى قائمتي"><svg><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="hero-trust" id="heroTrust" aria-label="حجم عالم مرناه">
+        <div><b class="num" id="heroStatMovies">+20K</b><small>فيلم</small></div>
+        <span class="ht-sep"></span>
+        <div><b class="num" id="heroStatSeries">+20K</b><small>مسلسل</small></div>
+        <span class="ht-sep"></span>
+        <div><b class="num" id="heroStatTitles">+40K</b><small>عنوان للاكتشاف</small></div>
+      </div>
+      <div class="hero-facts" id="heroFacts"></div>
+    </div>
+    <div class="hero-side" id="heroSide" aria-hidden="true"></div>
+    <div class="hero-bottom">
+      <div class="hero-dots" id="heroDots"></div>
+      <div class="hero-auto"><i id="heroAuto"></i></div>
+      <div class="hero-scroll"><span></span>مرّر للاكتشاف</div>
+    </div>
+  </section>
+
+  <div class="rows">
+    <!-- continue -->
+    <section class="section hidden" id="continueSection">
+      <div class="section-head">
+        <div><h2>أكمل من حيث وصلت</h2><div class="sub">تُحفظ متابعتك على هذا الجهاز</div></div>
+        <button class="section-link" data-act="library" data-tab="history">السجل الكامل <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><div class="row" id="continueRow"></div></div>
+    </section>
+
+    <!-- movies -->
+    <section class="section" id="movies">
+      <div class="section-head">
+        <div><h2>الأكثر مشاهدة الآن <span class="count" id="popularCount"></span></h2><div class="sub">أفلام يشاهدها العالم هذا الأسبوع</div></div>
+        <button class="section-link" data-browse="movie">استكشف الأفلام <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="popularRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="popularRow"></div><button class="row-arrow next" data-scroll-row="popularRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- shows -->
+    <section class="section" id="shows">
+      <div class="section-head">
+        <div><h2>مسلسلات تستحق السهرة</h2><div class="sub">حلقات جديدة وحكايات لا تنتهي</div></div>
+        <button class="section-link" data-browse="tv">استكشف المسلسلات <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="showsRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="showsRow"></div><button class="row-arrow next" data-scroll-row="showsRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- arabic -->
+    <section class="section" id="arabic">
+      <div class="section-head">
+        <div><h2>حكايات من عالمنا العربي</h2><div class="sub">أفلام ومسلسلات عربية مختارة</div></div>
+        <button class="section-link" data-browse="arabic">المزيد <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="arabicRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="arabicRow"></div><button class="row-arrow next" data-scroll-row="arabicRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- top rated -->
+    <section class="section" id="toprated">
+      <div class="section-head">
+        <div><h2>الأعلى تقييماً عبر الزمن</h2><div class="sub">كلاسيكيات لا تفقد بريقها</div></div>
+        <button class="section-link" data-browse="top">القائمة الكاملة <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="topRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="topRow"></div><button class="row-arrow next" data-scroll-row="topRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- upcoming -->
+    <section class="section" id="upcoming">
+      <div class="section-head">
+        <div><h2>قادم قريباً</h2><div class="sub">احجز مكانك في الصف الأول</div></div>
+        <button class="section-link" data-browse="upcoming">كل القادم <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="upcomingRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="upcomingRow"></div><button class="row-arrow next" data-scroll-row="upcomingRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- anime -->
+    <section class="section" id="anime">
+      <div class="section-head">
+        <div><h2>عوالم الأنمي <span class="pill" style="font-size:9px"><svg><use href="#i-torii"/></svg>Anime</span></h2><div class="sub">أفلام ومسلسلات أنمي مختارة — عالم كامل في صفحة مستقلة</div></div>
+        <button class="section-link" data-act="anime">افتح عالم الأنمي <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="animeRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="animeRow"></div><button class="row-arrow next" data-scroll-row="animeRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- oscars -->
+    <section class="section" id="oscars">
+      <div class="section-head">
+        <div><h2>الفائزون بالأوسكار <span class="pill gold" style="font-size:9px"><svg><use href="#i-star"/></svg>Oscar</span></h2><div class="sub">أفضل الأفلام التي حصدت الجوائز الكبرى</div></div>
+        <button class="section-link" data-browse="oscars">القائمة الكاملة <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="oscarsRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="oscarsRow"></div><button class="row-arrow next" data-scroll-row="oscarsRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- hidden gems -->
+    <section class="section" id="hiddenGems">
+      <div class="section-head">
+        <div><h2>لآلئ مخفية <span class="pill gold" style="font-size:9px"><svg><use href="#i-spark"/></svg>Hidden gems</span></h2><div class="sub">أفلام عالية التقييم لم تأخذ شهرتها الكاملة بعد</div></div>
+        <button class="section-link" data-browse="hiddenGems">اكتشف اللآلئ <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="hiddenGemsRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="hiddenGemsRow"></div><button class="row-arrow next" data-scroll-row="hiddenGemsRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- world cinema -->
+    <section class="section" id="worldCinema">
+      <div class="section-head">
+        <div><h2>سينما من كل العالم <span class="pill" style="font-size:9px"><svg><use href="#i-globe"/></svg>World</span></h2><div class="sub">اليابان، فرنسا، كوريا، إسبانيا وأكثر — بلغاتها الأصلية</div></div>
+        <button class="section-link" data-browse="world">سافر بالسينما <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="worldCinemaRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="worldCinemaRow"></div><button class="row-arrow next" data-scroll-row="worldCinemaRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- short films -->
+    <section class="section" id="shortFilms">
+      <div class="section-head">
+        <div><h2>حكاية في أقل من ساعة <span class="pill" style="font-size:9px"><svg><use href="#i-clock"/></svg>Short</span></h2><div class="sub">أفلام قصيرة مكثفة — للوقت الذي لا يكفي لفيلم طويل</div></div>
+        <button class="section-link" data-browse="short">كل الأفلام القصيرة <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="shortFilmsRow" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="shortFilmsRow"></div><button class="row-arrow next" data-scroll-row="shortFilmsRow" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- decades -->
+    <section class="section" id="decade90">
+      <div class="section-head">
+        <div><h2>أفضل أفلام التسعينيات</h2><div class="sub">حكايات صنعت ذاكرة جيل كامل — 1990 إلى 1999</div></div>
+        <button class="section-link" data-browse="decade" data-decade="1990">كل التسعينيات <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="decade90Row" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="decade90Row"></div><button class="row-arrow next" data-scroll-row="decade90Row" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <section class="section" id="decade00">
+      <div class="section-head">
+        <div><h2>أفضل أفلام الألفية</h2><div class="sub">السنوات التي أعادت تعريف السينما — 2000 إلى 2009</div></div>
+        <button class="section-link" data-browse="decade" data-decade="2000">كل الألفية <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="decade00Row" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="decade00Row"></div><button class="row-arrow next" data-scroll-row="decade00Row" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <section class="section" id="decade10">
+      <div class="section-head">
+        <div><h2>أفضل أفلام 2010s</h2><div class="sub">عقد من الإبداع والتجريب — 2010 إلى 2019</div></div>
+        <button class="section-link" data-browse="decade" data-decade="2010">كل العقد <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="decade10Row" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="decade10Row"></div><button class="row-arrow next" data-scroll-row="decade10Row" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <section class="section" id="decade20">
+      <div class="section-head">
+        <div><h2>أفضل أفلام 2020s</h2><div class="sub">أحدث ما وصلت إليه السينما — 2020 حتى اليوم</div></div>
+        <button class="section-link" data-browse="decade" data-decade="2020">كل الجديد <svg><use href="#i-arrow-l"/></svg></button>
+      </div>
+      <div class="row-wrap"><button class="row-arrow prev" data-scroll-row="decade20Row" data-dir="-1" aria-label="السابق"><svg><use href="#i-arrow-r"/></svg></button><div class="row" id="decade20Row"></div><button class="row-arrow next" data-scroll-row="decade20Row" data-dir="1" aria-label="التالي"><svg><use href="#i-arrow-l"/></svg></button></div>
+    </section>
+
+    <!-- collections -->
+    <section class="section" id="collections">
+      <div class="section-head"><div><h2>مجموعات مرناه</h2><div class="sub">اختر عالماً كاملاً بدل أن تتصفح بلا نهاية</div></div></div>
+      <div class="collections" id="collectionGrid"></div>
+    </section>
+
+    <!-- moods -->
+    <section class="section" id="moods">
+      <div class="section-head"><div><h2>على حسب مزاجك</h2><div class="sub">اختر إحساس الليلة، ودعنا نختار الفيلم</div></div></div>
+      <div class="moods" id="moodGrid"></div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="brand-col">
+      <div class="logo"><span class="logo-mark"><img src="assets/logo.jpg" alt="" class="logo-img"></span><span class="logo-copy"><b>MARNAH</b><small data-i18n="brandSub">عالمك السينمائي</small></span></div>
+      <p class="footer-about">مرناه وجهتك لاكتشاف الأفلام والمسلسلات: تصفح كل العوالم، شاهد عناوين المكتبة داخل المشغل، وأضف للأعمال الأخرى رابطاً مرخصاً تملك حق بثّه — مع سيرفرات متعددة وترجمة عربية.</p>
+      <a class="footer-insta" href="https://instagram.com/z17d" target="_blank" rel="noopener noreferrer" aria-label="Instagram @z17d">
+        <span class="insta-logo"><svg><use href="#i-instagram"/></svg></span>
+        <span class="insta-copy"><small>تابعنا على إنستغرام</small><b>@z17d</b></span>
+      </a>
+    </div>
+    <div>
+      <h4>استكشف</h4>
+      <button data-scroll="movies">أفلام</button>
+      <button data-scroll="shows">مسلسلات</button>
+      <button data-act="anime">الأنمي</button>
+      <button data-scroll="arabic">محتوى عربي</button>
+      <button data-browse="oscars">الفائزون بالأوسكار</button>
+      <button data-act="explore">كل الأفلام والمسلسلات</button>
+      <button data-act="surprise">فاجئني بفيلم</button>
+    </div>
+    <div>
+      <h4>حسابك</h4>
+      <button data-act="profile">تسجيل الدخول</button>
+      <button data-act="library">قائمتي</button>
+      <button data-act="library" data-tab="history">سجل المشاهدة</button>
+      <button data-act="profile">الإعدادات</button>
+      <button data-act="shortcuts">اختصارات لوحة المفاتيح</button>
+    </div>
+    <div class="footer-legal">
+      <span>© <span id="year"></span> مرناه صُنع بشغف للسينما</span>
+      <span>من أول مشهد إلى آخر credits: مرناه تفتح لك عالماً أوسع، وتحفظ لك ما يستحق العودة.</span>
+    </div>
+  </footer>
+</main>
+
+<!-- ===== anime full page ===== -->
+<section class="anime-page" id="animePage" hidden aria-label="عالم الأنمي">
+  <header class="anime-top">
+    <button class="anime-back" data-act="anime-close" aria-label="العودة">
+      <svg><use href="#i-arrow-r"/></svg><span>رجوع</span>
+    </button>
+    <div class="anime-brand">
+      <span class="anime-mark"><svg><use href="#i-torii"/></svg></span>
+      <div><b>MARNAH ANIME</b><small>عالم الأنمي</small></div>
+    </div>
+    <div class="anime-top-actions">
+      <button class="icon-btn" data-act="search" aria-label="بحث"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn anime-x" data-act="anime-close" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <div class="anime-hero">
+    <div class="anime-glow"></div>
+    <div class="anime-hero-copy">
+      <span class="anime-kicker"><svg><use href="#i-spark"/></svg>ANIME UNIVERSE</span>
+      <h1>عالم الأنمي<br><span>بلا حدود.</span></h1>
+      <p>أفلام ومسلسلات أنمي يابانية — أكشن، فانتازيا، شرائح من الحياة، وحكايات لا تُنسى. تصفح واستكشف بعمق داخل صفحة مستقلة.</p>
+      <div class="anime-stats" id="animeStats"></div>
+    </div>
+  </div>
+  <div class="anime-toolbar">
+    <div class="chips anime-chips" id="animeFilters">
+      <button class="chip on" data-anime="all">الكل</button>
+      <button class="chip" data-anime="16-10759">أكشن ومغامرة</button>
+      <button class="chip" data-anime="16-14">فانتازيا</button>
+      <button class="chip" data-anime="16-10765">خيال علمي</button>
+      <button class="chip" data-anime="16-35">كوميديا</button>
+      <button class="chip" data-anime="16-18">دراما</button>
+      <button class="chip" data-anime="16-10749">رومانسي</button>
+      <button class="chip" data-anime="16-9648">غموض</button>
+      <button class="chip" data-anime="movie">أفلام أنمي</button>
+    </div>
+    <span class="ex-count" id="animeCount"></span>
+  </div>
+  <div class="anime-grid" id="animeGrid"></div>
+  <div class="anime-more-wrap"><button class="btn btn-sm hidden" id="animeMoreBtn">عرض المزيد</button></div>
+</section>
+
+
+<!-- ===== mobile bottom nav ===== -->
+<nav class="bottom-nav" aria-label="تنقل سريع">
+  <button class="on" data-scroll="home"><svg><use href="#i-home"/></svg><span>الرئيسية</span></button>
+  <button data-browse="movie"><svg><use href="#i-film"/></svg><span>أفلام</span></button>
+  <button class="bn-search" data-act="search"><span class="bn-circle"><svg><use href="#i-search"/></svg></span></button>
+  <button data-browse="tv"><svg><use href="#i-tv"/></svg><span>مسلسلات</span></button>
+  <button data-act="library"><svg><use href="#i-heart"/></svg><span>قائمتي</span></button>
+</nav>
+
+<div class="offline-bar" id="offlineBar"><svg><use href="#i-wifi-off"/></svg><span>وضع محلي — بعض الميزات محدودة</span></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ===== search overlay ===== -->
+<div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="البحث">
+  <button class="overlay-close" data-close="searchOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="search-panel">
+    <div class="search-top">
+      <div class="search-box">
+        <svg class="main"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="ابحث عن فيلم، مسلسل، أو ممثل…" autocomplete="off" spellcheck="false">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="search-tools">
+        <div class="chips" id="typeChips">
+          <button class="chip on" data-type="all">الكل</button>
+          <button class="chip" data-type="movie"><svg><use href="#i-film"/></svg>أفلام</button>
+          <button class="chip" data-type="tv"><svg><use href="#i-tv"/></svg>مسلسلات</button>
+          <button class="chip" data-type="free"><svg><use href="#i-play"/></svg>داخل المشغل</button>
+        </div>
+        <select class="select" id="sortSelect" aria-label="ترتيب النتائج">
+          <option value="relevance">الأكثر صلة</option>
+          <option value="rating">الأعلى تقييماً</option>
+          <option value="newest">الأحدث</option>
+          <option value="popularity">الأكثر شعبية</option>
+        </select>
+        <select class="select" id="yearSelect" aria-label="السنة">
+          <option value="">كل السنوات</option>
+          <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
+          <option value="2023">2023</option><option value="2020">2020s</option><option value="2010">2010s</option>
+          <option value="2000">2000s</option><option value="1990">1990s</option><option value="classic">قبل 1990</option>
+        </select>
+      </div>
+    </div>
+    <div id="searchHome">
+      <div class="search-intro">
+        <span class="search-kicker"><svg><use href="#i-search"/></svg>MARNAH SEARCH</span>
+        <h2>ابحث بذكاء.<br><span>واختر بسرعة.</span></h2>
+        <p>نتائج فورية ومنظمة عبر الأفلام والمسلسلات وعالم الأنمي. اكتب اسماً، نوعاً، أو مزاجاً — ودع مرناه تجد الباقي.</p>
+        <div class="search-quickstats">
+          <span><b class="num" id="searchStatMovies">+20K</b><small>فيلم</small></span>
+          <span><b class="num" id="searchStatSeries">+20K</b><small>مسلسل</small></span>
+          <span><b class="num" id="searchStatTitles">+40K</b><small>عنوان</small></span>
+        </div>
+      </div>
+      <div class="suggestions" id="recentWrap" hidden>
+        <div class="sugg-title"><svg><use href="#i-clock"/></svg>بحثك الأخير <button id="clearRecent" style="margin-inline-start:auto;font-size:9.5px;color:var(--muted-2)">مسح</button></div>
+        <div class="chips" id="recentChips"></div>
+      </div>
+      <div class="suggestions">
+        <div class="sugg-title"><svg><use href="#i-spark"/></svg>الأكثر رواجاً الآن</div>
+        <div class="chips" id="trendingChips"></div>
+      </div>
+      <div class="suggestions">
+        <div class="sugg-title"><svg><use href="#i-bolt"/></svg>جرّب البحث عن</div>
+        <div class="chips" id="suggestChips">
+          <button class="chip" data-q="Dune">Dune</button>
+          <button class="chip" data-q="Oppenheimer">Oppenheimer</button>
+          <button class="chip" data-q="The Last of Us">The Last of Us</button>
+          <button class="chip" data-q="Inception">Inception</button>
+          <button class="chip" data-q="يوسف شاهين">يوسف شاهين</button>
+          <button class="chip" data-q="مسلسلات تركية">مسلسلات تركية</button>
+        </div>
+      </div>
+      <div class="suggestions" id="freeSuggestWrap" hidden>
+        <div class="sugg-title"><svg><use href="#i-film"/></svg>متاح للمشاهدة الآن</div>
+        <div class="chips" id="freeSuggestChips"></div>
+      </div>
+    </div>
+    <div id="searchResultsWrap" hidden>
+      <div class="search-meta"><span id="resultMeta"></span><span class="muted" style="font-size:10px">اضغط Enter لفتح أول نتيجة</span></div>
+      <div class="results-grid" id="resultsGrid"></div>
+      <div class="load-more-wrap"><button class="btn btn-sm hidden" id="loadMoreBtn">عرض المزيد</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== detail overlay ===== -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-label="تفاصيل العمل">
+  <button class="overlay-close" data-close="detailOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="detail-sheet" id="detailSheet"></div>
+</div>
+
+<!-- ===== watch overlay ===== -->
+<div class="overlay" id="watchOverlay" role="dialog" aria-modal="true" aria-label="المشاهدة">
+  <div class="watch-ambient" id="watchAmbient" aria-hidden="true"></div>
+  <div class="watch-sheet">
+    <header class="watch-topbar">
+      <button class="watch-brand" data-close="watchOverlay" aria-label="العودة إلى مرناه">
+        <span class="logo-mark"><img src="assets/logo.jpg" alt="" class="logo-img"></span>
+        <span class="logo-copy"><b>MARNAH</b><small>غرفة العرض</small></span>
+      </button>
+      <div class="watch-top-actions">
+        <button class="btn btn-sm watch-share" id="watchShareBtn" type="button"><svg><use href="#i-share"/></svg><span>مشاركة</span></button>
+        <button class="icon-btn w-close" data-close="watchOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+    <div class="watch-hero">
+      <div class="watch-head">
+        <div>
+          <span class="watch-kicker"><span class="pulse"></span>MARNAH SCREENING ROOM</span>
+          <h2 id="watchTitle">المشاهدة</h2>
+          <div class="wsub" id="watchSub"></div>
+        </div>
+      </div>
+    </div>
+    <div class="player-shell">
+      <div class="player-stage" id="playerStage">
+        <div class="player-watermark" id="playerWatermark" aria-hidden="true">
+          <img src="assets/logo.jpg" alt="">
+          <span>MARNAH</span>
+        </div>
+        <video id="video" playsinline preload="metadata"></video>
+        <div class="player-placeholder" id="playerPlaceholder">
+          <div class="pp-icon"><svg><use href="#i-play"/></svg></div>
+          <div class="pp-title">اختر سيرفراً للمشاهدة</div>
+          <div class="pp-text">قائمة السيرفرات أسفل المشغل مباشرة. يمكنك التبديل بين المصادر، اختيار اللغة والترجمة من شريط التحكم، أو إضافة رابط تملك حق بثّه.</div>
+        </div>
+        <div class="big-play hidden" id="bigPlay"><span class="bp-circle"><svg><use href="#i-play"/></svg></span></div>
+        <div class="player-top" id="playerTop">
+          <span class="pt-title" id="ptTitle"></span>
+          <span class="pt-badge" id="ptBadge"></span>
+        </div>
+        <div class="player-spinner" id="playerSpinner" aria-live="polite"><span class="ps-ring"></span><small id="playerSpinnerText">جارٍ التبديل…</small></div>
+        <div class="player-controls" id="playerControls">
+          <div class="seek-row">
+            <span class="pc-time" id="timeCur">0:00</span>
+            <div class="seek" id="seek"><div class="seek-track"><div class="seek-buffer" id="seekBuffer"></div><div class="seek-played" id="seekPlayed"></div><div class="seek-knob" id="seekKnob"></div></div></div>
+            <span class="pc-time" id="timeDur">0:00</span>
+          </div>
+          <div class="pc-row">
+            <button class="pc-btn play pc-playback" id="btnPlay" aria-label="تشغيل"><svg><use href="#i-play"/></svg></button>
+            <button class="pc-btn pc-playback" id="btnBack" aria-label="رجوع 10 ثوان"><svg><use href="#i-skip-b"/></svg></button>
+            <button class="pc-btn pc-playback" id="btnFwd" aria-label="تقديم 10 ثوان"><svg><use href="#i-skip-f"/></svg></button>
+            <div class="volume-wrap pc-playback">
+              <button class="pc-btn" id="btnMute" aria-label="كتم"><svg><use href="#i-volume"/></svg></button>
+              <div class="volume-slider"><input type="range" id="volume" min="0" max="1" step="0.05" value="1" aria-label="مستوى الصوت"></div>
+            </div>
+            <div class="pc-spacer"></div>
+            <button class="pc-btn pc-pill" id="btnLang" aria-label="اللغة والترجمة" aria-haspopup="true">
+              <svg><use href="#i-cc"/></svg><span class="pc-label">اللغة</span><i class="pc-track" id="langBadge">OFF</i>
+            </button>
+            <button class="pc-btn pc-settings-only" id="btnSettings" aria-label="الإعدادات"><svg><use href="#i-gear"/></svg></button>
+            <button class="pc-btn pc-settings-only" id="btnPip" aria-label="صورة داخل صورة"><svg><use href="#i-pip"/></svg></button>
+            <button class="pc-btn" id="btnFull" aria-label="ملء الشاشة"><svg><use href="#i-full"/></svg></button>
+          </div>
+          <div class="pc-menu pc-menu-wide" id="langMenu">
+            <div class="pc-menu-head"><h5>اللغة والصوت</h5><span id="langMenuMeta"></span></div>
+            <div class="server-menu-section">
+              <h6>الصوت</h6>
+              <div id="audioList"></div>
+            </div>
+            <div class="server-menu-section">
+              <h6>الترجمة</h6>
+              <div id="subsList"></div>
+              <label class="menu-upload">
+                <svg><use href="#i-upload"/></svg>
+                <span>تحميل ترجمة VTT من جهازي</span>
+                <input type="file" id="subsFile" accept=".vtt,text/vtt" hidden>
+              </label>
+              <div class="menu-note" id="langNote"></div>
+            </div>
+          </div>
+          <div class="pc-menu" id="settingsMenu">
+            <h5>سرعة التشغيل</h5>
+            <div id="speedList"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wcard watch-servers" id="watchServerCard">
+        <div class="ws-head">
+          <div class="ws-title">
+            <h3><svg><use href="#i-server"/></svg>السيرفرات <i class="pc-count" id="serverCount">0</i></h3>
+            <small id="serverMenuMeta">0 سيرفر</small>
+          </div>
+          <button class="btn btn-sm ws-add" id="serverAddBtn" type="button"><svg><use href="#i-plus"/></svg><span>أضف مصدراً مرخصاً</span></button>
+        </div>
+        <div class="server-grid" id="serverList"></div>
+        <div class="watch-note" id="serverNote"></div>
+        <div class="add-src-form hidden" id="addSourceForm">
+          <div class="add-src-head"><b>مصدر تملك حق بثّه</b><small>MP4 / HLS / Embed API</small></div>
+          <input id="srcLabel" placeholder="اسم المصدر / السيرفر" maxlength="40">
+          <input id="srcUrl" placeholder="https://… رابط MP4 أو HLS أو تضمين مرخّص" dir="ltr">
+          <div class="row2">
+            <select id="srcKind" aria-label="نوع المصدر">
+              <option value="mp4">ملف مباشر MP4</option>
+              <option value="hls">بث HLS</option>
+              <option value="embed">تضمين خارجي</option>
+            </select>
+            <button id="srcSave">حفظ وتشغيل</button>
+          </div>
+          <div class="menu-note">أضف فقط روابط أو Embed APIs تملك ترخيص بثّها. لا يقبل مرناه مصادر قرصنة.</div>
+        </div>
+      </div>
+      <div class="watch-below" id="watchBelow"></div>
+      <div class="wcard watch-episodes" id="watchEpisodeCard" hidden>
+        <div class="we-shell">
+          <header class="we-header">
+            <div class="we-head-copy">
+              <span class="we-kicker"><i></i>MARNAH EPISODE INDEX</span>
+              <h3 id="watchEpisodesTitle">الحلقات</h3>
+              <p id="watchEpisodesSub"></p>
+            </div>
+            <div class="we-head-actions">
+              <div class="we-ring" id="watchSeriesRing" style="--p:0" aria-hidden="true">
+                <span><b id="watchWatchedCount">0</b><small id="watchEpisodeTotal"></small></span>
+              </div>
+              <button class="btn btn-sm we-next" id="watchNextEp" type="button">
+                <span id="watchNextLabel">التالية</span><svg><use href="#i-next"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="we-season-wrap">
+            <button class="we-season-arrow" id="watchSeasonPrev" type="button" aria-label="الموسم السابق"><svg><use href="#i-chev-d"/></svg></button>
+            <div class="we-season-rail" id="watchSeasonRail" role="tablist" aria-label="المواسم"></div>
+            <button class="we-season-arrow next" id="watchSeasonNext" type="button" aria-label="الموسم التالي"><svg><use href="#i-chev-d"/></svg></button>
+          </div>
+          <select id="watchSeasonSelect" class="native-select-hidden" tabindex="-1" aria-hidden="true"></select>
+
+          <div class="we-feature" id="watchEpisodeFeature"></div>
+
+          <div class="we-guide-head">
+            <div class="we-guide-title">
+              <span id="watchGuideTitle">دليل الحلقات</span>
+              <b id="watchSeasonSummary"></b>
+            </div>
+            <div class="we-guide-tools">
+              <div class="we-filter" id="watchEpisodeFilter"></div>
+              <div class="we-view" id="watchEpisodeView"></div>
+            </div>
+          </div>
+          <div class="wep-list" id="watchEpisodeList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== login overlay ===== -->
+<div class="overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
+  <button class="overlay-close" data-close="loginOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="login-sheet">
+    <aside class="login-art">
+      <div class="collage" id="loginCollage"></div>
+      <div class="la-top">
+        <div class="logo"><span class="logo-mark"><img src="assets/logo.jpg" alt="" class="logo-img"></span><span class="logo-copy"><b>MARNAH</b><small>عالمك السينمائي</small></span></div>
+        <span class="la-badge">MARNAH CINEMA</span>
+      </div>
+      <div class="la-mid">
+        <h2>عالمك السينمائي،<br><span>بلا حدود.</span></h2>
+        <p>أفلام ومسلسلات، سيرفرات متعددة، وترجمة عربية. احفظ قائمتك وتقدمك على كل الأجهزة بحساب مرناه.</p>
+        <div class="la-stats">
+          <div class="la-stat"><b class="num" id="loginStatMovies">+20K</b><small>فيلم للاكتشاف</small></div>
+          <div class="la-stat"><b class="num" id="loginStatSeries">+20K</b><small>مسلسل للاكتشاف</small></div>
+          <div class="la-stat"><b class="num" id="loginStatTitles">+40K</b><small>عنوان في مرناه</small></div>
+        </div>
+      </div>
+      <div class="la-foot">
+        <div class="la-quote"><p id="loginQuote">«السينما هي الحياة، بحلقاتها المحذوفة.»</p><small id="loginQuoteBy">— مارتن سكورسيزي</small></div>
+        <div class="la-dots" id="loginDots"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </aside>
+    <section class="login-form-side">
+      <div class="login-card">
+        <div class="steps-mini"><i class="on" id="stepBar1"></i><i id="stepBar2"></i></div>
+
+        <!-- step 1 -->
+        <div class="step on" id="loginStep1">
+          <div class="lc-head">
+            <h2>ادخل إلى مرناه</h2>
+            <p class="lc-sub">حساب مرناه في ثوانٍ. قائمتك وتقدمك محفوظان على كل الأجهزة — بلا تعقيد.</p>
+          </div>
+
+          <div class="auth-tabs" id="authTabs">
+            <button class="on" type="button" data-auth-tab="local"><svg><use href="#i-user"/></svg>حساب مرناه</button>
+            <button type="button" data-auth-tab="telegram"><svg><use href="#i-telegram"/></svg>تيليجرام</button>
+          </div>
+
+          <div id="localAuthPanel">
+            <div class="auth-mode">
+              <div><b id="authModeTitle">تسجيل الدخول</b><small id="authModeSub">مرحباً بعودتك — أدخل بياناتك للمتابعة.</small></div>
+              <button type="button" id="authModeSwitch">إنشاء حساب</button>
+            </div>
+            <div class="field" id="authNameField" hidden>
+              <label for="authName">الاسم المعروض</label>
+              <input id="authName" placeholder="مثلاً: نورة" maxlength="40" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="authLogin">اسم المستخدم</label>
+              <input id="authLogin" class="ltr" placeholder="noor" maxlength="30" autocomplete="username" spellcheck="false">
+            </div>
+            <div class="field" id="authEmailField" hidden>
+              <label for="authEmail">البريد الإلكتروني <small style="color:var(--gold);font-weight:500">رسالة الترحيب</small></label>
+              <input id="authEmail" class="ltr" type="email" placeholder="you@mail.com" maxlength="120" autocomplete="email" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="authPassword">كلمة المرور <button type="button" id="togglePass" class="pass-toggle">إظهار</button></label>
+              <input id="authPassword" class="ltr" type="password" placeholder="6 أحرف على الأقل" maxlength="128" autocomplete="current-password">
+            </div>
+            <div class="login-error" id="loginErrorA"></div>
+            <div class="login-info" id="loginInfoA"></div>
+            <button class="btn btn-primary btn-block" id="localAuthBtn">تسجيل الدخول</button>
+            <button class="btn btn-block btn-sm auth-guest" id="guestBtn"><svg><use href="#i-compass"/></svg>متابعة كزائر</button>
+            <div class="auth-note"><svg><use href="#i-mail"/></svg><span>اسم مستخدم واحد، اسم معروض واحد، وبريد واحد لرسالة الترحيب. كلمة المرور مشفّرة، وكل رسالة تجد نسخة منها داخل «رسائلي» حتى لو تعذّر البريد.</span></div>
+          </div>
+
+          <div id="telegramAuthPanel" hidden>
+            <div class="auth-mode">
+              <div><b>الدخول عبر تيليجرام</b><small>رمز لمرة واحدة — بلا كلمة مرور.</small></div>
+              <span class="pill" id="tgStatusPill">اختياري</span>
+            </div>
+            <a class="btn btn-telegram btn-block" id="openBotBtn" target="_blank" rel="noopener">
+              <svg><use href="#i-telegram"/></svg>افتح بوت مرناه واضغط Start
+            </a>
+            <div class="tg-steps">
+              <span><b>١</b> افتح البوت واضغط Start</span>
+              <span><b>٢</b> انسخ Telegram ID من رسالة الترحيب</span>
+              <span><b>٣</b> الصقه هنا وأرسل رمز التحقق</span>
+            </div>
+            <div class="divider">ثم أدخل رقمك هنا</div>
+            <div class="field">
+              <label for="telegramId">Telegram ID <a id="idHelpToggle" role="button" tabindex="0">كيف أجده؟</a></label>
+              <input id="telegramId" class="ltr" inputmode="numeric" placeholder="123456789" autocomplete="off">
+            </div>
+            <div class="help-body" id="idHelp">
+              <ol>
+                <li>افتح البوت <code id="botUsernameHint">@MIRNAH_BOT</code> في تيليجرام واضغط <code>Start</code> أو أرسل <code>/login</code>.</li>
+                <li>سيصلك ترحيب مرناه الطويل، وفي نهايته رقم <code>Telegram ID</code> الخاص بك.</li>
+                <li>انسخ الأرقام فقط والصقها في الحقل أعلاه، ثم اضغط «أرسل رمز التحقق».</li>
+                <li>أدخل الرمز المكوّن من ٦ أرقام الذي سيصل إلى المحادثة نفسها خلال ٥ دقائق.</li>
+              </ol>
+            </div>
+            <button class="btn btn-primary btn-block" id="sendCodeBtn" style="margin-top:6px">أرسل رمز التحقق</button>
+            <div class="login-error" id="loginError1"></div>
+            <div class="login-info" id="loginInfo1"></div>
+            <div class="local-card" id="localCard" hidden>
+              <b><svg><use href="#i-shield"/></svg><span id="localCardTitle">دخول تيليجرام غير متاح الآن</span></b>
+              <p id="localCardText">يمكنك استخدام حساب مرناه المحلي من التبويب الأول، أو المتابعة كزائر.</p>
+            </div>
+            <label class="consent"><input type="checkbox" id="consentBox" checked> أرسل لي في تيليجرام ما أفتحه وأتابعه (اختياري).</label>
+            <div class="login-help">
+              <button class="help-toggle" id="helpToggle">لماذا تيليجرام؟ <svg><use href="#i-chev-d"/></svg></button>
+              <div class="help-body" id="helpBody">
+                تيليجرام خيار إضافي لمن يريد إشعارات النشاط. الحساب المحلي هو الافتراضي ويعمل دائماً. لا نرى رسائلك ولا جهات اتصالك.
+              </div>
+            </div>
+          </div>
+
+          <div class="login-foot">بالمتابعة أنت توافق على استخدام الموقع لأغراض الاكتشاف والمشاهدة القانونية فقط.</div>
+        </div>
+
+        <!-- step 2 -->
+        <div class="step" id="loginStep2">
+          <div class="lc-head">
+            <h2>تحقق من الرمز</h2>
+            <p class="lc-sub">أرسلنا رمزاً مكوّناً من 6 أرقام إلى محادثة البوت مع <b id="maskedId" class="num"></b>.</p>
+          </div>
+          <div class="otp-wrap" id="otpWrap">
+            <input class="otp-input" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="الرقم 1">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="الرقم 2">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="الرقم 3">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="الرقم 4">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="الرقم 5">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="الرقم 6">
+          </div>
+          <div class="login-error" id="loginError2"></div>
+          <div class="login-info" id="loginInfo2"></div>
+          <button class="btn btn-primary btn-block" id="verifyBtn">تأكيد وتسجيل الدخول</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:10px;color:var(--muted)">
+            <button id="changeIdBtn" style="color:var(--gold);font-size:10px">تغيير الرقم</button>
+            <span id="resendWrap">إعادة الإرسال خلال <b class="num" id="resendTimer">60</b>ث</span>
+          </div>
+          <button class="btn btn-block btn-sm hidden" id="resendBtn" style="margin-top:10px">إرسال رمز جديد</button>
+          <div class="login-help"><button class="help-toggle" id="helpToggle2">لم يصل الرمز؟ <svg><use href="#i-chev-d"/></svg></button><div class="help-body" id="helpBody2">افتح محادثة البوت وتأكد من عدم حظره، ثم اطلب رمزاً جديداً. الرمز صالح 5 دقائق فقط ولا يمكن استخدامه أكثر من 5 محاولات.</div></div>
+        </div>
+
+        <!-- step 3: success -->
+        <div class="step" id="loginStep3">
+          <div class="signin-success">
+            <div class="success-ring"><svg><use href="#i-check"/></svg></div>
+            <h2>أهلاً بك في مرناه</h2>
+            <p id="successText">تم تسجيل الدخول بنجاح. قائمتك وتقدمك أصبحا جاهزين.</p>
+            <div class="mini-account" style="text-align:start;margin-top:18px">
+              <span class="ma-ava" id="successAva">M</span>
+              <div><b id="successName">عضو مرناه</b><small id="successId"></small></div>
+            </div>
+            <button class="btn btn-primary btn-block" id="enterSiteBtn">ابدأ الاستكشاف</button>
+          </div>
+        </div>
+
+        <!-- signed in -->
+        <div class="step" id="loginStep4">
+          <div class="lc-head"><h2>حسابك</h2><p class="lc-sub">كل شيء محفوظ وجاهز.</p></div>
+          <div class="mini-account">
+            <span class="ma-ava" id="accountAva">M</span>
+            <div><b id="accountName">عضو مرناه</b><small id="accountId"></small></div>
+            <button class="icon-btn" data-act="profile" style="margin-inline-start:auto" aria-label="الإعدادات"><svg><use href="#i-settings"/></svg></button>
+          </div>
+          <div class="setting-row" style="padding:8px 0">
+            <div class="sr-text"><b>إشعارات النشاط</b><small>أرسل ما أفتحه وأتابعه إلى تيليجرام</small></div>
+            <button class="toggle on" id="consentToggle" aria-label="إشعارات النشاط"></button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+            <button class="btn btn-block" data-act="messages" id="openMessagesBtn2"><svg><use href="#i-mail"/></svg>رسائلي <span class="mail-count" id="mailCount2" hidden>0</span></button>
+            <button class="btn btn-block" data-act="library"><svg><use href="#i-heart"/></svg>قائمتي ومشاهداتي</button>
+            <button class="btn btn-block" data-act="profile"><svg><use href="#i-settings"/></svg>الإعدادات والمصادر</button>
+            <button class="btn btn-block btn-danger-soft" id="logoutBtn2"><svg><use href="#i-logout"/></svg>تسجيل الخروج</button>
+          </div>
+          <div class="login-foot">جلسة آمنة عبر كوكي HttpOnly — لا تُخزَّن أي كلمة مرور.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== profile overlay ===== -->
+<div class="overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-label="الملف الشخصي">
+  <button class="overlay-close" data-close="profileOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="profile-sheet">
+    <div class="profile-card">
+      <div class="profile-head">
+        <span class="profile-ava" id="profileAva">؟</span>
+        <div><h2 id="profileName">زائر مرناه</h2><p id="profileSub">سجّل الدخول لحفظ قائمتك ومزامنة تقدمك</p></div>
+        <button class="btn btn-sm edit" data-act="login" id="profileLoginBtn">تسجيل الدخول</button>
+      </div>
+      <div class="profile-body">
+        <div class="settings-group">
+          <h3>التفضيلات</h3>
+          <div class="setting-row">
+            <div class="sr-text"><b>بطاقة البوستر السريعة</b><small>عند المرور على بوستر، تظهر بطاقة أنيقة مع التفاصيل والإعلان الصامت</small></div>
+            <button class="toggle on" id="prefPreview" aria-label="معاينة الإعلانات"></button>
+          </div>
+          <div class="setting-row">
+            <div class="sr-text"><b>تقليل الحركة</b><small>إيقاف الانتقالات والتأثيرات البصرية</small></div>
+            <button class="toggle" id="prefMotion" aria-label="تقليل الحركة"></button>
+          </div>
+          <div class="setting-row">
+            <div class="sr-text"><b>اللغة</b><small>لغة الواجهة وبيانات الأفلام</small></div>
+            <button class="btn btn-sm" id="prefLang">العربية</button>
+          </div>
+          <div class="setting-row" id="profileConsentRow" hidden>
+            <div class="sr-text"><b>إشعارات النشاط في تيليجرام</b><small>إرسال ما تفتحه وتتابعه إلى حسابك</small></div>
+            <button class="toggle" id="prefConsent" aria-label="إشعارات النشاط"></button>
+          </div>
+          <div class="setting-row">
+            <div class="sr-text"><b>رسائل الحساب</b><small>رسائل الإدارة والترحيب، محفوظة داخل حسابك</small></div>
+            <button class="btn btn-sm" data-act="messages"><svg><use href="#i-mail"/></svg>رسائلي <span class="mail-count" id="profileMailCount" hidden>0</span></button>
+          </div>
+        </div>
+        <div class="settings-group">
+          <h3>مصادري المرخصة</h3>
+          <div id="profileSources"></div>
+          <div class="add-src-form" id="profileAddSource" style="margin-top:10px">
+            <input id="pSrcLabel" placeholder="اسم المصدر" maxlength="40">
+            <input id="pSrcUrl" placeholder="رابط MP4 أو HLS تملك حق بثّه" dir="ltr">
+            <div class="row2">
+              <button id="pSrcSave">إضافة</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-group">
+          <h3>البيانات</h3>
+          <div class="setting-row">
+            <div class="sr-text"><b>تصدير بياناتي</b><small>تنزيل نسخة JSON من قائمتك وسجلك</small></div>
+            <button class="btn btn-sm" id="exportData">تصدير</button>
+          </div>
+          <div class="setting-row">
+            <div class="sr-text"><b>مسح قائمتي وسجلي</b><small>حذف كل المفضلة وسجل المشاهدة من هذا الجهاز</small></div>
+            <button class="btn btn-sm danger-btn" id="clearData">مسح</button>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-sm" id="logoutBtn"><svg><use href="#i-logout"/></svg>تسجيل الخروج</button>
+        </div>
+        <div class="login-foot" id="profileLocalNote" hidden>وضع محلي: بياناتك محفوظة في هذا المتصفح فقط.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== messages overlay ===== -->
+<div class="overlay" id="messagesOverlay" role="dialog" aria-modal="true" aria-label="رسائلي">
+  <button class="overlay-close" data-close="messagesOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="messages-sheet">
+    <header class="messages-head">
+      <div>
+        <span class="messages-kicker"><span class="pulse"></span>MARNAH INBOX</span>
+        <h2>رسائلي</h2>
+        <p>رسائل الترحيب وتحديثات الحساب. تبقى محفوظة هنا حتى لو لم يكن البريد أو تيليجرام مربوطاً.</p>
+      </div>
+      <button class="btn btn-sm" id="markAllReadBtn"><svg><use href="#i-check"/></svg>تحديد الكل كمقروء</button>
+    </header>
+    <div class="messages-list" id="messagesList"></div>
+    <div class="messages-foot"><svg><use href="#i-shield"/></svg><span>لا نشارك بريدك مع أي جهة. رسائل البريد اختيارية وتُرسل فقط بعد إعداد خدمة البريد على الخادم.</span></div>
+  </div>
+</div>
+
+<!-- ===== library overlay ===== -->
+<div class="overlay" id="libraryOverlay" role="dialog" aria-modal="true" aria-label="مكتبتي">
+  <button class="overlay-close" data-close="libraryOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="library-sheet">
+    <div class="library-hero">
+      <div class="lib-glow"></div>
+      <div class="library-head">
+        <div>
+          <span class="lib-kicker"><svg><use href="#i-layers"/></svg>MARNAH PERSONAL ARCHIVE</span>
+          <h2>قائمتي ومكتبتي<br><span>في مكان واحد.</span></h2>
+          <p>كل ما حفظته، وكل ما بدأته، وكل ما يستحق العودة إليه — بتجربة أوسع وأفخم.</p>
+          <div class="lib-mini-stats">
+            <span><b class="num" id="libFavStat">0</b><small>محفوظ</small></span>
+            <span><b class="num" id="libHistStat">0</b><small>تابعت</small></span>
+            <span><b class="num" id="libFreeStat">0</b><small>في مكتبة مرناه</small></span>
+          </div>
+        </div>
+        <button class="btn btn-primary" data-act="search"><svg><use href="#i-search"/></svg>ابحث وأضف المزيد</button>
+      </div>
+    </div>
+    <div class="libtabs" id="libTabs">
+      <button class="on" data-libt="favorites">قائمتي <span class="num" id="favCount">0</span></button>
+      <button data-libt="history">تابعت <span class="num" id="histCount">0</span></button>
+      <button data-libt="free">مكتبة مرناه</button>
+    </div>
+    <div class="library-grid" id="libGrid"></div>
+  </div>
+</div>
+
+<!-- ===== explore ===== -->
+<div class="overlay" id="exploreOverlay" role="dialog" aria-modal="true" aria-label="استكشف">
+  <button class="overlay-close" data-close="exploreOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="explore-sheet">
+    <header class="explore-hero">
+      <div class="ex-glow"></div>
+      <div class="ex-copy">
+        <span class="ex-kicker"><span class="pulse"></span><b>MARNAH DISCOVERY</b></span>
+        <h2>كل الأفلام والمسلسلات<br><span>في مكان واحد.</span></h2>
+        <p>اكتشف الأكثر رواجاً، الأعلى تقييماً، الحكايات العربية، والكلاسيكيات الخالدة. شغّل عناوين المكتبة داخل المشغل، أو أضف رابطاً مرخصاً للأعمال الأخرى.</p>
+        <div class="ex-actions">
+          <button class="btn btn-primary" data-act="surprise"><svg><use href="#i-dice"/></svg>فاجئني الآن</button>
+          <button class="btn" data-browse="movie"><svg><use href="#i-film"/></svg>كل الأفلام</button>
+          <button class="btn" data-browse="tv"><svg><use href="#i-tv"/></svg>كل المسلسلات</button>
+        </div>
+      </div>
+      <div class="ex-stats" id="exploreStats"></div>
+    </header>
+    <div class="explore-toolbar">
+      <div class="chips" id="exploreFilters">
+        <button class="chip on" data-exfilter="all">الكل</button>
+        <button class="chip" data-exfilter="movie"><svg><use href="#i-film"/></svg>أفلام</button>
+        <button class="chip" data-exfilter="tv"><svg><use href="#i-tv"/></svg>مسلسلات</button>
+        <button class="chip" data-exfilter="arabic"><svg><use href="#i-globe"/></svg>عربي</button>
+        <button class="chip" data-exfilter="classic"><svg><use href="#i-clock"/></svg>كلاسيكيات</button>
+        <button class="chip" data-exfilter="animation"><svg><use href="#i-spark"/></svg>أنيميشن</button>
+        <button class="chip" data-exfilter="family"><svg><use href="#i-heart"/></svg>عائلي</button>
+      </div>
+      <span class="ex-count" id="exploreCount"></span>
+    </div>
+    <div class="explore-grid" id="exploreGrid"></div>
+    <div class="ex-collections-head">
+      <div><h3>مجموعات مختارة</h3><p>ابدأ من زاوية مختلفة</p></div>
+      <button class="section-link" data-browse="top">الأعلى تقييماً <svg><use href="#i-arrow-l"/></svg></button>
+    </div>
+    <div class="collections" id="exploreCollections"></div>
+  </div>
+</div>
+
+<!-- ===== shortcuts overlay ===== -->
+<div class="overlay" id="shortcutsOverlay" role="dialog" aria-modal="true" aria-label="اختصارات">
+  <button class="overlay-close" data-close="shortcutsOverlay" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <div class="profile-sheet">
+    <div class="profile-card">
+      <div class="profile-head"><span class="profile-ava"><svg style="width:24px;height:24px"><use href="#i-bolt"/></svg></span><div><h2>اختصارات لوحة المفاتيح</h2><p>تنقّل أسرع، وكأنك في غرفة التحكم</p></div></div>
+      <div class="profile-body">
+        <div class="settings-group">
+          <div class="setting-row"><div class="sr-text"><b>فتح البحث</b></div><span class="pill">Ctrl / ⌘ + K</span></div>
+          <div class="setting-row"><div class="sr-text"><b>فتح البحث السريع</b></div><span class="pill">/</span></div>
+          <div class="setting-row"><div class="sr-text"><b>إغلاق أي نافذة</b></div><span class="pill">Esc</span></div>
+          <div class="setting-row"><div class="sr-text"><b>تشغيل / إيقاف الفيديو</b></div><span class="pill">Space</span></div>
+          <div class="setting-row"><div class="sr-text"><b>تقديم / إرجاع 10 ثوان</b></div><span class="pill">← →</span></div>
+          <div class="setting-row"><div class="sr-text"><b>كتم الصوت</b></div><span class="pill">M</span></div>
+          <div class="setting-row"><div class="sr-text"><b>ملء الشاشة</b></div><span class="pill">F</span></div>
+          <div class="setting-row"><div class="sr-text"><b>فيلم عشوائي</b></div><span class="pill">R</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data/open-cinema.js?v=4.5.0"></script>
+<script src="assets/app.js?v=4.5.0"></script>
+</body>
+</html>
